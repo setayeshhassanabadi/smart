@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ثبت نام | Smart School</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Vazirmatn',sans-serif;
+}
+
+body{
+
+direction:rtl;
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:
+radial-gradient(circle at top,#202943 0%,#101728 35%,#070b16 70%,#03050d 100%);
+
+overflow:hidden;
+
+}
+
+/* نورهای بک گراند */
+
+body::before{
+
+content:"";
+
+position:absolute;
+
+width:700px;
+
+height:700px;
+
+border-radius:50%;
+
+background:rgba(255,255,255,.02);
+
+top:-300px;
+
+left:-250px;
+
+filter:blur(40px);
+
+}
+
+body::after{
+
+content:"";
+
+position:absolute;
+
+width:450px;
+
+height:450px;
+
+border-radius:50%;
+
+background:rgba(255,255,255,.03);
+
+bottom:-180px;
+
+right:-180px;
+
+filter:blur(35px);
+
+}
+
+/* کارت */
+
+.container{
+
+width:950px;
+
+height:580px;
+
+display:flex;
+
+overflow:hidden;
+
+border-radius:30px;
+
+background:#0c1324;
+
+box-shadow:
+
+0 45px 90px rgba(0,0,0,.70),
+
+inset 0 1px rgba(255,255,255,.04);
+
+border:1px solid rgba(255,255,255,.06);
+
+}
+
+/* سمت چپ */
+
+.left{
+
+width:45%;
+
+background:linear-gradient(180deg,#141d33,#0c1324);
+
+padding:60px 45px;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+color:white;
+
+position:relative;
+
+}
+
+.left::before{
+
+content:"";
+
+position:absolute;
+
+width:240px;
+
+height:240px;
+
+border-radius:50%;
+
+background:rgba(255,255,255,.03);
+
+top:-80px;
+
+left:-80px;
+
+}
+
+.logo{
+
+font-size:70px;
+
+margin-bottom:20px;
+
+}
+
+.left h1{
+
+font-size:34px;
+
+margin-bottom:15px;
+
+font-weight:800;
+
+}
+
+.left p{
+
+line-height:2;
+
+color:#c9d0dd;
+
+font-size:15px;
+
+}
+
+.features{
+
+margin-top:40px;
+
+}
+
+.features div{
+
+margin-bottom:15px;
+
+font-size:15px;
+
+color:#d6dde7;
+
+}
+
+/* سمت راست */
+
+.right{
+
+width:55%;
+
+padding:55px;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+background:#111827;
+
+}
+
+.right h2{
+
+text-align:center;
+
+color:white;
+
+font-size:32px;
+
+margin-bottom:35px;
+
+font-weight:800;
+
+letter-spacing:1px;
+
+}
+
+/* ارور */
+
+.error{
+
+background:#58151c;
+
+border:1px solid rgba(255,255,255,.08);
+
+padding:12px;
+
+color:white;
+
+border-radius:12px;
+
+margin-bottom:20px;
+
+text-align:center;
+
+}
+
+/* input */
+
+.input-box{
+
+position:relative;
+
+margin-bottom:20px;
+
+}
+
+.input-box span{
+
+position:absolute;
+
+right:18px;
+
+top:16px;
+
+font-size:18px;
+
+color:#b8c2d5;
+
+}
+
+.input-box input,
+.input-box select{
+
+width:100%;
+
+padding:15px 50px 15px 15px;
+
+border:none;
+
+outline:none;
+
+border-radius:14px;
+
+background:#1a2438;
+
+border:1px solid rgba(255,255,255,.07);
+
+color:white;
+
+font-size:15px;
+
+transition:.35s;
+
+}
+
+.input-box input::placeholder{
+
+color:#9ba5b9;
+
+}
+
+.input-box input:focus,
+.input-box select:focus{
+
+border-color:white;
+
+box-shadow:
+
+0 0 20px rgba(255,255,255,.08);
+
+transform:translateY(-2px);
+
+}
+
+/* دکمه */
+
+button{
+
+width:100%;
+
+padding:16px;
+
+border:none;
+
+border-radius:15px;
+
+font-size:17px;
+
+font-weight:700;
+
+cursor:pointer;
+
+background:linear-gradient(180deg,#ffffff,#dfe5ef);
+
+color:#111827;
+
+transition:.35s;
+
+box-shadow:
+
+0 10px 25px rgba(0,0,0,.45);
+
+}
+
+button:hover{
+
+transform:translateY(-4px);
+
+box-shadow:
+
+0 18px 40px rgba(0,0,0,.6);
+
+}
+
+.login{
+
+text-align:center;
+
+margin-top:25px;
+
+color:#cbd5e1;
+
+}
+
+.login a{
+
+color:white;
+
+text-decoration:none;
+
+font-weight:bold;
+
+}
+
+.login a:hover{
+
+text-decoration:underline;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left">
+
+<div class="logo">🎓</div>
+
+<h1>آموزشگاه هوشمند</h1>
+
+<p>
+سیستم مدیریت یکپارچه آموزشگاه<br>
+طراحی شده برای تجربه‌ای سریع، امن و حرفه‌ای
+</p>
+
+<div class="features">
+
+<div>✔ مدیریت کلاس‌ها</div>
+
+<div>✔ ثبت آزمون و تکلیف</div>
+
+<div>✓ آزمون‌های آنلاین</div>
+
+<div>✔ مشاهده نمرات</div>
+
+<div>✔ پرداخت شهریه</div>
+
+<div>✔ امنیت بالا</div>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<h2>ثبت نام</h2>
+
+{% if error %}
+<div class="error">
+{{ error }}
+</div>
+{% endif %}
+
+<form method="post">
+
+{% csrf_token %}
+<div class="input-box">
+
+<span></span>
+
+<input
+type="text"
+name="full_name"
+placeholder=" نام کاربری"
+required>
+
+</div>
+
+<div class="input-box">
+
+<span>📱</span>
+
+<input
+type="text"
+name="phone"
+placeholder="شماره موبایل"
+required>
+
+</div>
+
+<div class="input-box">
+
+<span>🔒</span>
+
+<input
+type="password"
+name="password"
+placeholder="رمز عبور"
+required>
+
+</div>
+
+<div class="input-box">
+
+<span>👤</span>
+
+<select name="role" required>
+
+<option value="">انتخاب نقش</option>
+
+<option value="student">دانش‌آموز</option>
+
+<option value="teacher">معلم</option>
+        </select>
+
+</div>
+
+<button type="submit">
+
+ثبت نام
+
+</button>
+
+</form>
+
+<div class="login">
+
+حساب کاربری دارید؟
+
+<a href="{% url 'accounts:login' %}">
+
+ورود به حساب
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

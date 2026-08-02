@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>ثبت آزمون</title>
+<!DOCTYPE html>
+<html lang="fa">
+
+
+<head>
+<style>
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Tahoma, sans-serif;
+}
+
+
+
+body{
+
+    direction:rtl;
+
+    min-height:100vh;
+
+
+    background:
+
+    radial-gradient(circle at top right,#26364f,#020617 65%);
+
+
+    color:white;
+
+    padding:50px 7%;
+
+}
+
+
+
+/*==============================
+        Professional Title
+==============================*/
+
+h2{
+
+    position:relative;
+
+    text-align:center;
+
+    font-size:64px;
+
+    font-weight:900;
+
+    letter-spacing:-3px;
+
+    line-height:1.15;
+
+    margin-bottom:85px;
+
+    text-transform:none;
+
+    background:
+
+    linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f8fbff 20%,
+    #dfe8f5 55%,
+    #aebfd8 100%
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    filter:drop-shadow(
+    0 8px 25px rgba(255,255,255,.08));
+
+}
+
+
+
+/* خط نور زیر عنوان */
+
+h2::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:-26px;
+
+    transform:translateX(-50%);
+
+    width:170px;
+
+    height:4px;
+
+    border-radius:30px;
+
+    background:
+
+    linear-gradient(
+
+    90deg,
+
+    transparent,
+
+    rgba(255,255,255,.9),
+
+    transparent
+
+    );
+
+    box-shadow:
+
+    0 0 20px rgba(255,255,255,.20);
+
+}
+
+
+
+/* هاله نور */
+
+h2::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:340px;
+
+    height:340px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(
+
+    circle,
+
+    rgba(255,255,255,.06),
+
+    transparent 70%
+
+    );
+
+    z-index:-1;
+
+    filter:blur(35px);
+
+}
+
+/* عنوان */
+
+h2{
+
+    text-align:center;
+
+    font-size:52px;
+
+    margin-bottom:45px;
+
+    background:
+    linear-gradient(180deg,#fff,#dbeafe);
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+}
+
+/* باکس جدول */
+
+.table-box{
+
+    overflow:hidden;
+
+    border-radius:28px;
+
+    background:
+
+    linear-gradient(
+    145deg,
+    rgba(255,255,255,.10),
+    rgba(255,255,255,.03)
+    );
+
+    border:1px solid rgba(255,255,255,.12);
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:
+
+    0 25px 60px rgba(0,0,0,.35);
+
+}
+
+/* جدول */
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:#171923;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(0,0,0,.35);
+}
+
+/* سطرها */
+tr{
+    transition:.3s;
+}
+
+/* عنوان هر فیلد */
+td:first-child{
+    width:30%;
+    color:#ffffff;
+    font-weight:bold;
+    background:rgba(255,255,255,.05);
+}
+
+/* سلول ها */
+td{
+    padding:18px;
+    color:#dbeafe;
+    border-bottom:1px solid rgba(255,255,255,.06);
+    transition:.3s;
+}
+
+/* هاور */
+tr:hover td{
+    background:rgba(255,255,255,.06);
+}
+
+/* اینپوت ها */
+input{
+    width:100%;
+    padding:12px 15px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    background:#242938;
+    color:white;
+    font-size:15px;
+    transition:.3s;
+}
+
+input::placeholder{
+    color:#8b95b3;
+}
+
+input:focus{
+    background:#2d3448;
+    box-shadow:0 0 10px rgba(124,243,160,.35);
+    border:1px solid #7CF3A0;
+}
+
+/* فایل */
+input[type=file]{
+    padding:10px;
+    cursor:pointer;
+}
+
+button{
+
+    position:relative;
+
+    overflow:hidden;
+
+    width:100%;
+
+    height:68px;
+
+    margin-top:30px;
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    border-radius:22px;
+
+    font-size:18px;
+
+    font-weight:800;
+
+    letter-spacing:1.2px;
+
+    color:#ffffff;
+
+    background:
+
+    rgba(255,255,255,.06);
+
+    backdrop-filter:blur(25px);
+
+    -webkit-backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.14);
+
+    box-shadow:
+
+    inset 0 1px 1px rgba(255,255,255,.15),
+
+    inset 0 -1px 1px rgba(255,255,255,.05),
+
+    0 20px 60px rgba(0,0,0,.40);
+
+    transition:.45s cubic-bezier(.2,.9,.2,1);
+
+}
+button::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    linear-gradient(
+
+    180deg,
+
+    rgba(255,255,255,.15),
+
+    transparent 65%
+
+    );
+
+    opacity:.8;
+
+}
+button::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:230%;
+
+    height:90%;
+
+    top:-220%;
+
+    left:-60%;
+
+    transform:rotate(25deg);
+
+    background:
+
+    linear-gradient(
+
+    90deg,
+
+    transparent,
+
+    rgba(255,255,255,.35),
+
+    transparent
+
+    );
+
+    transition:1.2s;
+
+}
+button:hover{
+
+    transform:
+
+    translateY(-7px)
+
+    scale(1.02);
+
+    border-color:
+
+    rgba(255,255,255,.30);
+
+    background:
+
+    rgba(255,255,255,.10);
+
+    box-shadow:
+
+    inset 0 1px 1px rgba(255,255,255,.20),
+
+    0 35px 80px rgba(0,0,0,.55);
+
+}
+button:hover::after{
+
+    top:180%;
+
+}
+button:active{
+
+    transform:
+
+    scale(.98);
+
+}
+
+/* وضعیت ها */
+
+.status{
+
+    display:inline-block;
+
+    padding:8px 18px;
+
+    border-radius:999px;
+
+    font-weight:bold;
+
+    font-size:15px;
+
+}
+
+.held{
+
+    background:rgba(34,197,94,.15);
+
+    color:#4ade80;
+
+    border:1px solid rgba(34,197,94,.35);
+
+}
+
+.canceled{
+
+    background:rgba(239,68,68,.15);
+
+    color:#f87171;
+
+    border:1px solid rgba(239,68,68,.35);
+
+}
+
+.delayed{
+
+    background:rgba(245,158,11,.15);
+
+    color:#fbbf24;
+
+    border:1px solid rgba(245,158,11,.35);
+
+}
+
+/* توضیحات */
+
+.desc{
+
+    color:#cbd5e1;
+
+}
+
+/* دکمه بازگشت */
+
+.back{
+
+    display:block;
+
+    width:250px;
+
+    margin:40px auto 0;
+
+    text-align:center;
+
+    text-decoration:none;
+
+    padding:16px;
+
+    border-radius:18px;
+
+    color:white;
+
+    background:
+
+    rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    transition:.3s;
+
+}
+
+.back:hover{
+
+    transform:translateY(-5px);
+
+    background:
+
+    rgba(255,255,255,.12);
+
+}
+/*====================================
+      انیمیشن نور کارت
+====================================*/
+
+.table-box{
+
+    position:relative;
+
+    overflow:hidden;
+
+    transition:.6s;
+
+}
+
+.table-box::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:450px;
+
+    height:450px;
+
+    top:-220px;
+
+    left:-220px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(
+
+    circle,
+
+    rgba(255,255,255,.18),
+
+    transparent 70%
+
+    );
+
+    transition:1s;
+
+    pointer-events:none;
+
+}
+
+/* برق متحرک */
+
+.table-box::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-130%;
+
+    width:40%;
+
+    height:100%;
+
+    transform:skewX(-25deg);
+
+    background:
+
+    linear-gradient(
+
+    90deg,
+
+    transparent,
+
+    rgba(255,255,255,.22),
+
+    transparent
+
+    );
+
+    transition:.8s;
+
+    pointer-events:none;
+
+}
+
+/* هاور */
+
+.table-box:hover{
+
+    transform:
+
+    translateY(-8px);
+
+    box-shadow:
+
+    0 35px 80px rgba(0,0,0,.5);
+
+}
+
+/* حرکت نور */
+
+.table-box:hover::before{
+
+    transform:
+
+    translate(430px,260px);
+
+}
+
+/* حرکت برق */
+
+.table-box:hover::after{
+
+    left:150%;
+
+}
+
+/* پیام خالی */
+
+.empty{
+
+    text-align:center;
+
+    padding:50px;
+
+    border-radius:25px;
+
+    background:
+
+    rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.12);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>📚 ثبت آزمون</h2>
+
+{% if error %}
+<p style="color:red;">{{ error }}</p>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <table border="1" cellpadding="10" cellspacing="0">
+        <tr>
+            <td>عنوان آزمون</td>
+            <td>
+                <input type="text" name="title" required>
+            </td>
+        </tr>
+
+        <tr>
+            <td>تاریخ آزمون</td>
+            <td>
+                <input type="date" name="date" required>
+            </td>
+        </tr>
+
+        <tr>
+            <td>شماره موبایل دانش‌آموز</td>
+            <td>
+                <input type="text" name="phone" placeholder="09xxxxxxxxx" required>
+            </td>
+        </tr>
+
+        <tr>
+            <td>عکس آزمون</td>
+            <td>
+                <input type="file" name="image" accept="image/*" required>
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="2" align="center">
+                <button type="submit">ثبت آزمون</button>
+            </td>
+        </tr>
+    </table>
+</form>
+
+</body>
+</html>

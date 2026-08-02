@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="fa">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>آزمون‌ها | آموزشگاه هوشمند</title>
+
+
+<style>
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Tahoma, sans-serif;
+}
+
+
+
+body{
+
+    direction:rtl;
+
+    min-height:100vh;
+
+
+    background:
+
+    radial-gradient(circle at top right,#26364f,#020617 65%);
+
+
+    color:white;
+
+    padding:50px 7%;
+
+}
+
+
+
+/*==============================
+        Professional Title
+==============================*/
+
+h2{
+
+    position:relative;
+
+    text-align:center;
+
+    font-size:64px;
+
+    font-weight:900;
+
+    letter-spacing:-3px;
+
+    line-height:1.15;
+
+    margin-bottom:85px;
+
+    text-transform:none;
+
+    background:
+
+    linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f8fbff 20%,
+    #dfe8f5 55%,
+    #aebfd8 100%
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    filter:drop-shadow(
+    0 8px 25px rgba(255,255,255,.08));
+
+}
+
+
+
+/* خط نور زیر عنوان */
+
+h2::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:-26px;
+
+    transform:translateX(-50%);
+
+    width:170px;
+
+    height:4px;
+
+    border-radius:30px;
+
+    background:
+
+    linear-gradient(
+
+    90deg,
+
+    transparent,
+
+    rgba(255,255,255,.9),
+
+    transparent
+
+    );
+
+    box-shadow:
+
+    0 0 20px rgba(255,255,255,.20);
+
+}
+
+
+
+/* هاله نور */
+
+h2::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:340px;
+
+    height:340px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(
+
+    circle,
+
+    rgba(255,255,255,.06),
+
+    transparent 70%
+
+    );
+
+    z-index:-1;
+
+    filter:blur(35px);
+
+}
+
+
+
+
+
+/* کارت آزمون */
+
+
+.card{
+
+
+    position:relative;
+
+    overflow:hidden;
+
+
+    background:
+
+
+    linear-gradient(
+
+    145deg,
+
+    rgba(255,255,255,.14),
+
+    rgba(255,255,255,.03)
+
+    );
+
+
+    border:
+
+    1px solid rgba(255,255,255,.18);
+
+
+
+    backdrop-filter:blur(30px);
+
+
+
+    padding:45px;
+
+
+
+    border-radius:40px;
+
+
+
+    margin-bottom:40px;
+
+
+
+    box-shadow:
+
+
+    0 40px 100px rgba(0,0,0,.7);
+
+
+
+    transition:.5s;
+
+
+}
+
+
+
+
+
+.card:hover{
+
+
+    transform:
+
+    translateY(-15px);
+
+
+    box-shadow:
+
+
+    0 60px 130px rgba(0,0,0,.85);
+
+
+}
+
+
+
+
+
+.card::before{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+
+    width:300px;
+
+
+    height:300px;
+
+
+
+    top:-150px;
+
+
+    left:-120px;
+
+
+
+    background:
+
+
+    radial-gradient(
+
+    circle,
+
+    rgba(255,255,255,.35),
+
+    transparent 70%
+
+    );
+
+
+    transition:.8s;
+
+
+}
+
+
+
+.card:hover::before{
+
+
+    transform:
+
+    translate(350px,250px);
+
+
+}
+
+
+
+
+
+
+.card h3{
+
+
+    position:relative;
+
+
+    font-size:35px;
+
+
+    margin-bottom:20px;
+
+
+    font-weight:900;
+
+
+}
+
+
+
+
+.card p{
+
+
+    position:relative;
+
+
+    color:#c5cede;
+
+
+    font-size:17px;
+
+
+    line-height:2;
+
+
+}
+
+
+
+
+
+
+/* ===============================
+            عکس آزمون
+================================= */
+
+img{
+
+    width:100%;
+
+    max-width:650px;
+
+    display:block;
+
+    margin:35px auto;
+
+    padding:10px;
+
+    border-radius:32px;
+
+    background:
+
+    linear-gradient(
+    145deg,
+    rgba(255,255,255,.08),
+    rgba(255,255,255,.02)
+    );
+
+    border:1px solid rgba(255,255,255,.12);
+
+    box-shadow:
+
+    0 20px 60px rgba(0,0,0,.45);
+
+    transition:.45s ease;
+
+}
+
+img:hover{
+
+    transform:
+
+    translateY(-6px)
+
+    scale(1.02);
+
+    box-shadow:
+
+    0 35px 80px rgba(0,0,0,.65);
+
+}
+
+
+
+/* قاب دور عکس */
+
+.image-box{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin:30px 0;
+
+    padding:18px;
+
+    border-radius:35px;
+
+    background:
+
+    linear-gradient(
+    145deg,
+    rgba(255,255,255,.08),
+    rgba(255,255,255,.03)
+    );
+
+    border:1px solid rgba(255,255,255,.10);
+
+    backdrop-filter:blur(18px);
+
+}
+
+
+
+/*==============================
+        عنوان پاسخ
+==============================*/
+
+label{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:18px;
+
+    font-size:20px;
+
+    font-weight:700;
+
+    letter-spacing:.4px;
+
+    color:#f8fafc;
+
+    text-shadow:
+
+    0 2px 10px rgba(255,255,255,.08);
+
+    position:relative;
+
+}
+
+
+
+/* نقطه نور */
+
+label::before{
+
+    content:"";
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:
+
+    linear-gradient(
+    135deg,
+    #ffffff,
+    #cbd5e1
+    );
+
+    box-shadow:
+
+    0 0 14px rgba(255,255,255,.55);
+
+}
+
+
+
+/* خط ظریف کنار عنوان */
+
+label::after{
+
+    content:"";
+
+    flex:1;
+
+    height:1px;
+
+    margin-right:12px;
+
+    background:
+
+    linear-gradient(
+
+    90deg,
+
+    rgba(255,255,255,.25),
+
+    transparent
+
+    );
+
+}
+
+
+
+/*==============================
+        Premium Textarea
+==============================*/
+
+textarea{
+
+    width:100%;
+
+    min-height:230px;
+
+    padding:24px 26px;
+
+    margin-top:15px;
+
+    resize:vertical;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:28px;
+
+    font-family:Tahoma,sans-serif;
+
+    font-size:17px;
+
+    line-height:2.1;
+
+    letter-spacing:.2px;
+
+    color:#f8fafc;
+
+    background:
+
+    linear-gradient(
+    145deg,
+    rgba(255,255,255,.09),
+    rgba(255,255,255,.03)
+    );
+
+    border:1px solid rgba(255,255,255,.10);
+
+    backdrop-filter:blur(20px);
+
+    -webkit-backdrop-filter:blur(20px);
+
+    box-shadow:
+
+    inset 0 1px 1px rgba(255,255,255,.08),
+
+    0 15px 45px rgba(0,0,0,.30);
+
+    transition:
+    .35s ease;
+
+}
+
+
+
+/* Placeholder */
+
+textarea::placeholder{
+
+    color:#94a3b8;
+
+    font-size:16px;
+
+    transition:.35s;
+
+}
+
+
+
+/* Focus */
+
+textarea:focus{
+
+    border:1px solid rgba(255,255,255,.28);
+
+    background:
+
+    linear-gradient(
+
+    145deg,
+
+    rgba(255,255,255,.12),
+
+    rgba(255,255,255,.05)
+
+    );
+
+    box-shadow:
+
+    inset 0 1px 2px rgba(255,255,255,.10),
+
+    0 0 0 5px rgba(255,255,255,.05),
+
+    0 25px 60px rgba(0,0,0,.45);
+
+}
+
+
+
+/* Placeholder هنگام فوکوس */
+
+textarea:focus::placeholder{
+
+    opacity:.45;
+
+    transform:translateX(-8px);
+
+}
+
+
+
+/* اسکرول بار */
+
+textarea::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+textarea::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+textarea::-webkit-scrollbar-thumb{
+
+    background:
+
+    rgba(255,255,255,.18);
+
+    border-radius:20px;
+
+}
+
+textarea::-webkit-scrollbar-thumb:hover{
+
+    background:
+
+    rgba(255,255,255,.35);
+
+}
+/*==============================
+        Luxury Button
+==============================*/
+
+button{
+
+    position:relative;
+
+    overflow:hidden;
+
+    width:100%;
+
+    height:68px;
+
+    margin-top:30px;
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    border-radius:22px;
+
+    font-size:18px;
+
+    font-weight:800;
+
+    letter-spacing:1.2px;
+
+    color:#ffffff;
+
+    background:
+
+    rgba(255,255,255,.06);
+
+    backdrop-filter:blur(25px);
+
+    -webkit-backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.14);
+
+    box-shadow:
+
+    inset 0 1px 1px rgba(255,255,255,.15),
+
+    inset 0 -1px 1px rgba(255,255,255,.05),
+
+    0 20px 60px rgba(0,0,0,.40);
+
+    transition:.45s cubic-bezier(.2,.9,.2,1);
+
+}
+button::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    linear-gradient(
+
+    180deg,
+
+    rgba(255,255,255,.15),
+
+    transparent 65%
+
+    );
+
+    opacity:.8;
+
+}
+button::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:230%;
+
+    height:90%;
+
+    top:-220%;
+
+    left:-60%;
+
+    transform:rotate(25deg);
+
+    background:
+
+    linear-gradient(
+
+    90deg,
+
+    transparent,
+
+    rgba(255,255,255,.35),
+
+    transparent
+
+    );
+
+    transition:1.2s;
+
+}
+button:hover{
+
+    transform:
+
+    translateY(-7px)
+
+    scale(1.02);
+
+    border-color:
+
+    rgba(255,255,255,.30);
+
+    background:
+
+    rgba(255,255,255,.10);
+
+    box-shadow:
+
+    inset 0 1px 1px rgba(255,255,255,.20),
+
+    0 35px 80px rgba(0,0,0,.55);
+
+}
+button:hover::after{
+
+    top:180%;
+
+}
+button:active{
+
+    transform:
+
+    scale(.98);
+
+}
+/* وقتی آزمونی نیست */
+
+.empty{
+
+    padding:60px;
+
+    border-radius:35px;
+
+    text-align:center;
+
+    background:
+
+    linear-gradient(
+    145deg,
+    rgba(255,255,255,.08),
+    rgba(255,255,255,.03)
+    );
+
+    border:1px solid rgba(255,255,255,.10);
+
+    backdrop-filter:blur(20px);
+
+}
+
+.empty h3{
+
+    font-size:34px;
+
+    margin-bottom:15px;
+
+}
+
+.empty p{
+
+    color:#a7b3c8;
+
+    font-size:17px;
+
+    line-height:2;
+
+}
+
+
+
+/* موبایل */
+
+@media(max-width:700px){
+
+    body{
+
+        padding:25px 15px;
+
+    }
+
+    .card{
+
+        padding:28px;
+
+    }
+
+    img{
+
+        max-width:100%;
+
+    }
+
+    textarea{
+
+        min-height:180px;
+
+    }
+
+}
+</style>
+</head>
+<body>
+<h2>
+📚 آزمون‌های آنلاین
+</h2>
+
+
+
+
+{% if exams %}
+
+
+
+{% for exam in exams %}
+
+
+
+<div class="card">
+
+
+<h3>
+{{ exam.title }}
+</h3>
+
+
+
+<p>
+📅 تاریخ آزمون: {{ exam.date }}
+</p>
+
+
+
+
+
+{% if exam.image %}
+
+
+<div class="image-box">
+    <img src="{{ exam.image.url }}" alt="{{ exam.title }}">
+</div>
+
+
+{% else %}
+
+
+<p>
+📷 تصویری برای این آزمون ثبت نشده است.
+</p>
+
+
+
+{% endif %}
+
+
+
+
+
+<form method="POST">
+
+
+{% csrf_token %}
+
+
+
+<input type="hidden" name="exam_id" value="{{ exam.id }}">
+<label>
+
+✍ پاسخ خود را بنویسید:
+
+</label>
+
+<textarea
+
+name="answer"
+
+placeholder="پاسخ خود را اینجا وارد کنید..."
+
+required></textarea>
+
+<button type="submit">
+
+📤 ارسال پاسخ
+
+</button>
+
+
+</form>
+
+
+</div>
+
+
+
+
+{% endfor %}
+
+
+
+
+
+{% else %}
+
+
+
+<div class="empty">
+
+<p>
+هیچ آزمونی برای شما ثبت نشده است.
+</p>
+
+</div>
+
+
+
+{% endif %}
+
+
+
+</body>
+
+</html>

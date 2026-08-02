@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>پاسخ آزمون‌ها</title>
+
+    <style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Tahoma,sans-serif;
+}
+
+body{
+
+    direction:rtl;
+
+    padding:50px;
+
+    min-height:100vh;
+
+    background:
+    radial-gradient(circle at top right,
+    rgba(255,255,255,.04),
+    transparent 30%),
+
+    radial-gradient(circle at bottom left,
+    rgba(255,255,255,.03),
+    transparent 40%),
+
+    linear-gradient(
+    135deg,
+    #050816,
+    #0b1120,
+    #131a2c,
+    #182235);
+
+    color:#fff;
+
+}
+
+/* عنوان */
+
+h2{
+
+    text-align:center;
+
+    font-size:48px;
+
+    font-weight:900;
+
+    margin-bottom:40px;
+
+    letter-spacing:-1px;
+
+}
+
+/* باکس جدول */
+
+.table-box{
+
+    overflow:hidden;
+
+    border-radius:26px;
+
+    background:
+    linear-gradient(
+    145deg,
+    rgba(255,255,255,.07),
+    rgba(255,255,255,.02));
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:
+
+    0 30px 70px rgba(0,0,0,.45);
+
+}
+
+/* جدول */
+
+table{
+
+    width:100%;
+
+    border-collapse:separate;
+
+    border-spacing:0;
+
+}
+
+/* هدر */
+
+th{
+
+    padding:22px;
+
+    background:#1b2238;
+
+    color:#ffffff;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+/* سلول ها */
+
+td{
+
+    padding:20px;
+
+    text-align:center;
+
+    color:#dbe4f1;
+
+    border-bottom:1px solid rgba(255,255,255,.05);
+
+    transition:.35s;
+
+}
+
+/* ردیف ها */
+
+tbody tr{
+
+    transition:.35s;
+
+}
+
+/* هاور */
+
+tbody tr:hover{
+
+    background:#202941;
+
+}
+
+tbody tr:hover td{
+
+    color:#ffffff;
+
+}
+
+/* سطرهای زوج */
+
+tbody tr:nth-child(even){
+
+    background:rgba(255,255,255,.02);
+
+}
+
+/* لینک */
+
+a{
+
+    display:inline-block;
+
+    padding:10px 18px;
+
+    border-radius:12px;
+
+    background:#232d49;
+
+    color:#ffffff;
+
+    text-decoration:none;
+
+    font-size:14px;
+
+    transition:.35s;
+
+}
+
+a:hover{
+
+    background:#303d63;
+
+    transform:translateY(-2px);
+
+}
+
+/* اگر جدول خالی بود */
+
+.empty{
+
+    padding:70px;
+
+    text-align:center;
+
+    color:#b9c4d8;
+
+    font-size:20px;
+
+}
+
+/* اسکرول */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#0b1120;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#2d3958;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#435173;
+
+}
+
+</style>
+</head>
+<body>
+
+<h2>📩 پاسخ آزمون‌های دانش‌آموزان</h2>
+
+{% if answers %}
+
+<table>
+
+<tr>
+    <th>دانش‌آموز</th>
+    <th>آزمون</th>
+    <th>پاسخ</th>
+</tr>
+
+{% for answer in answers %}
+
+<tr>
+    <td>{{ answer.student.username }}</td>
+    <td>{{ answer.exam.title }}</td>
+    <td>{{ answer.answer }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% else %}
+
+<p>هنوز پاسخی ثبت نشده است.</p>
+
+{% endif %}
+
+<br>
+
+
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>ثبت نمره</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Tahoma,sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+    radial-gradient(circle at top right,
+    rgba(59,130,246,.20),
+    transparent 30%),
+
+    radial-gradient(circle at bottom left,
+    rgba(255,255,255,.05),
+    transparent 40%),
+
+    linear-gradient(
+    135deg,
+    #020617,
+    #0b1220,
+    #111827,
+    #1e293b);
+
+    color:white;
+
+}
+
+.card{
+
+    width:700px;
+
+    padding:40px;
+
+    border-radius:28px;
+
+    background:
+    linear-gradient(
+    145deg,
+    rgba(255,255,255,.10),
+    rgba(255,255,255,.03));
+
+    backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.10);
+
+    box-shadow:
+    0 30px 70px rgba(0,0,0,.45);
+
+}
+
+h2{
+
+    text-align:center;
+
+    margin-bottom:10px;
+
+    font-size:40px;
+
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:#cbd5e1;
+
+    margin-bottom:35px;
+
+}
+
+.error{
+
+    background:#ef4444;
+
+    padding:15px;
+
+    border-radius:15px;
+
+    margin-bottom:25px;
+
+    text-align:center;
+
+    font-weight:bold;
+
+}
+
+.group{
+
+    margin-bottom:22px;
+
+}
+
+label{
+
+    display:block;
+
+    margin-bottom:10px;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+}
+
+input,
+select{
+
+    width:100%;
+
+    padding:15px;
+
+    border-radius:15px;
+
+    border:none;
+
+    outline:none;
+
+    background:#1f2937;
+
+    color:white;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:.35s;
+
+    font-size:15px;
+
+}
+
+input:focus,
+select:focus{
+
+    border-color:#60a5fa;
+
+    box-shadow:
+    0 0 15px rgba(96,165,250,.35);
+
+    background:#273447;
+
+}
+
+button{
+
+    width:100%;
+
+    padding:16px;
+
+    margin-top:10px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:
+    linear-gradient(
+    135deg,
+    #3b82f6,
+    #60a5fa);
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+button:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 15px 35px rgba(59,130,246,.45);
+
+}
+
+.back{
+
+    display:block;
+
+    text-align:center;
+
+    margin-top:25px;
+
+    color:#93c5fd;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.back:hover{
+
+    color:white;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>📊 ثبت نمره دانش‌آموز</h2>
+
+<p class="subtitle">
+
+نمره دانش‌آموز را برای درس موردنظر ثبت کنید.
+
+</p>
+
+{% if error %}
+
+<div class="error">
+
+{{ error }}
+
+</div>
+
+{% endif %}
+
+<form method="post">
+
+{% csrf_token %}
+
+<div class="group">
+
+<label>📱 شماره موبایل دانش‌آموز</label>
+
+<input
+type="text"
+name="phone"
+placeholder="09123456789"
+required>
+
+</div>
+
+<div class="group">
+
+<label>📚 نام درس</label>
+
+<select name="course">
+
+<option value="">انتخاب درس</option>
+
+<option value="پایتون مقدماتی">🐍 پایتون مقدماتی</option>
+
+<option value="پایتون پیشرفته">🚀 پایتون پیشرفته</option>
+
+<option value="HTML و CSS">🌐 HTML و CSS</option>
+
+<option value="JavaScript">🟨 JavaScript</option>
+
+<option value="Django">🎯 Django</option>
+
+<option value="شبکه">🖧 شبکه</option>
+
+<option value="بانک اطلاعاتی">🗄 بانک اطلاعاتی</option>
+
+<option value="سیستم عامل">💻 سیستم عامل</option>
+
+</select>
+
+</div>
+
+<div class="group">
+
+<label>🎓 نمره</label>
+
+<input
+
+type="number"
+
+name="score"
+
+min="0"
+
+max="20"
+
+step="0.25"
+
+placeholder="مثلاً 18.75"
+
+required>
+
+</div>
+
+<button type="submit">
+
+💾 ثبت نمره
+
+</button>
+
+</form>
+
+
+</div>
+
+</body>
+
+</html>

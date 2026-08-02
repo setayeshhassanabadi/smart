@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fa">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>بدهی و پرداخت</title>
+
+<style>
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Tahoma, sans-serif;
+}
+
+
+
+body{
+
+    direction:rtl;
+
+    min-height:100vh;
+
+
+    background:
+
+    radial-gradient(circle at top right,#26364f,#020617 65%);
+
+
+    color:white;
+
+    padding:50px 7%;
+
+}
+
+
+
+/*==============================
+        Professional Title
+==============================*/
+
+h2{
+
+    position:relative;
+
+    text-align:center;
+
+    font-size:64px;
+
+    font-weight:900;
+
+    letter-spacing:-3px;
+
+    line-height:1.15;
+
+    margin-bottom:85px;
+
+    text-transform:none;
+
+    background:
+
+    linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f8fbff 20%,
+    #dfe8f5 55%,
+    #aebfd8 100%
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    filter:drop-shadow(
+    0 8px 25px rgba(255,255,255,.08));
+
+}
+
+
+
+/* خط نور زیر عنوان */
+
+h2::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:-26px;
+
+    transform:translateX(-50%);
+
+    width:170px;
+
+    height:4px;
+
+    border-radius:30px;
+
+    background:
+
+    linear-gradient(
+
+    90deg,
+
+    transparent,
+
+    rgba(255,255,255,.9),
+
+    transparent
+
+    );
+
+    box-shadow:
+
+    0 0 20px rgba(255,255,255,.20);
+
+}
+
+
+h2::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:-18px;
+
+    transform:translateX(-50%);
+
+    width:120px;
+
+    height:4px;
+
+    border-radius:20px;
+
+    background:
+    linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.9),
+    transparent
+    );
+
+    box-shadow:
+    0 0 20px rgba(255,255,255,.2);
+
+}
+
+/*=========================================
+            عنوان صفحه
+=========================================*/
+
+h2{
+
+    position:relative;
+
+    text-align:center;
+
+    font-size:60px;
+
+    font-weight:900;
+
+    letter-spacing:-2px;
+
+    margin-bottom:70px;
+
+    background:
+
+    linear-gradient(
+    180deg,
+    #ffffff,
+    #edf4ff 45%,
+    #b9c8dd
+    );
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+    filter:drop-shadow(0 8px 30px rgba(255,255,255,.12));
+
+}
+
+h2::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:-18px;
+
+    transform:translateX(-50%);
+
+    width:140px;
+
+    height:4px;
+
+    border-radius:50px;
+
+    background:
+
+    linear-gradient(
+
+    90deg,
+
+    transparent,
+
+    rgba(255,255,255,.9),
+
+    transparent
+
+    );
+
+}
+
+
+
+/*=========================================
+            کارت
+=========================================*/
+
+.card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    padding:35px;
+
+    margin-bottom:35px;
+
+    border-radius:32px;
+
+    background:
+
+    linear-gradient(
+
+    145deg,
+
+    rgba(255,255,255,.10),
+
+    rgba(255,255,255,.03)
+
+    );
+
+    border:1px solid rgba(255,255,255,.12);
+
+    backdrop-filter:blur(30px);
+
+    box-shadow:
+
+    inset 0 1px 1px rgba(255,255,255,.08),
+
+    0 25px 70px rgba(0,0,0,.45);
+
+    transition:.45s;
+
+}
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:350px;
+
+    height:350px;
+
+    border-radius:50%;
+
+    top:-180px;
+
+    left:-180px;
+
+    background:
+
+    radial-gradient(
+
+    circle,
+
+    rgba(255,255,255,.18),
+
+    transparent 70%
+
+    );
+
+    transition:.9s;
+
+}
+
+.card:hover{
+
+    transform:
+
+    translateY(-12px)
+
+    scale(1.02);
+
+    border-color:
+
+    rgba(255,255,255,.25);
+
+    box-shadow:
+
+    0 45px 100px rgba(0,0,0,.6);
+
+}
+
+.card:hover::before{
+
+    transform:
+
+    translate(320px,220px);
+
+}
+
+
+
+/*=========================================
+            عنوان کارت
+=========================================*/
+
+.card h3{
+
+    position:relative;
+
+    font-size:32px;
+
+    font-weight:900;
+
+    margin-bottom:28px;
+
+    color:white;
+
+}
+
+
+
+/*=========================================
+            ردیف اطلاعات
+=========================================*/
+
+.row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 0;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+.row:last-child{
+
+    border:none;
+
+}
+
+
+
+/* عنوان */
+
+.title{
+
+    color:#9fb2c9;
+
+    font-size:16px;
+
+}
+
+
+
+/* مقدار */
+
+.value{
+
+    color:white;
+
+    font-weight:800;
+
+    font-size:17px;
+
+}
+
+
+
+/* مبلغ باقی مانده */
+
+.remain{
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    background:
+
+    rgba(59,130,246,.18);
+
+    border:1px solid rgba(59,130,246,.25);
+
+    color:#dbeafe;
+
+    font-weight:bold;
+
+}
+
+
+
+/*=========================================
+            دکمه بازگشت
+=========================================*/
+
+.back{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-top:45px;
+
+    padding:18px;
+
+    text-decoration:none;
+
+    border-radius:20px;
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:700;
+
+    background:
+
+    linear-gradient(
+
+    145deg,
+
+    rgba(255,255,255,.08),
+
+    rgba(255,255,255,.03)
+
+    );
+
+    border:1px solid rgba(255,255,255,.12);
+
+    backdrop-filter:blur(20px);
+
+    transition:.35s;
+
+}
+
+.back:hover{
+
+    transform:
+
+    translateY(-5px);
+
+    background:
+
+    rgba(255,255,255,.12);
+
+}
+
+
+
+/*=========================================
+            بدون اطلاعات
+=========================================*/
+
+.empty{
+
+    text-align:center;
+
+    padding:60px;
+
+    border-radius:30px;
+
+    background:
+
+    linear-gradient(
+
+    145deg,
+
+    rgba(255,255,255,.08),
+
+    rgba(255,255,255,.03)
+
+    );
+
+    border:1px solid rgba(255,255,255,.10);
+
+    color:#cbd5e1;
+
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>💰 وضعیت مالی</h2>
+
+{% if payments %}
+
+{% for p in payments %}
+
+<div class="card">
+
+<h3>🎓 {{ p.class_obj }}</h3>
+
+<div class="row">
+<span class="title">شهریه کل</span>
+<span class="value">{{ p.total_fee }}</span>
+</div>
+
+<div class="row">
+<span class="title">پرداخت شده</span>
+<span class="value">{{ p.paid_amount }}</span>
+</div>
+
+<div class="row">
+<span class="title">باقی‌مانده</span>
+<span class="remain">{{ p.remaining }}</span>
+</div>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="empty">
+
+<h3>✅ هیچ بدهی ثبت نشده است.</h3>
+
+<p>تمام پرداخت‌های شما تکمیل شده است.</p>
+
+</div>
+
+{% endif %}
+
+
+</body>
+
+</html>

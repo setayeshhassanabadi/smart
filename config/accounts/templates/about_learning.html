@@ -1,0 +1,1337 @@
+
+{% load static %}
+
+<style>
+    *{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Tahoma;
+}
+
+
+body{
+
+direction:rtl;
+
+background:
+linear-gradient(
+135deg,
+#020617,
+#0f172a,
+#1e293b
+);
+
+color:white;
+
+padding:40px 7%;
+
+}
+
+
+
+h1,h2{
+
+text-align:center;
+
+font-weight:900;
+
+}
+
+
+
+h1{
+
+font-size:60px;
+
+margin-bottom:25px;
+
+}
+
+
+
+h2{
+
+font-size:38px;
+
+margin:90px 0 40px;
+
+}
+
+
+
+
+.hero{
+
+min-height:80vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+}
+
+
+
+
+.badge{
+
+display:inline-block;
+
+padding:12px 25px;
+
+border-radius:30px;
+
+background:
+rgba(255,255,255,.08);
+
+border:1px solid rgba(255,255,255,.1);
+
+color:#dbeafe;
+
+margin-bottom:30px;
+
+}
+
+
+
+.hero h1 span{
+
+background:
+linear-gradient(
+90deg,
+#fff,
+#168b8b
+);
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+}
+
+
+
+.hero p{
+
+max-width:750px;
+
+margin:auto;
+
+font-size:20px;
+
+line-height:40px;
+
+color:#cbd5e1;
+
+}
+
+
+
+.btn{
+
+display:inline-block;
+
+margin-top:35px;
+
+padding:17px 45px;
+
+border-radius:18px;
+
+background:#020249;
+
+color:white;
+
+text-decoration:none;
+
+font-weight:bold;
+
+transition:.3s;
+
+}
+
+
+
+.btn:hover{
+
+transform:translateY(-7px);
+
+box-shadow:
+0 20px 40px rgba(37,99,235,.4);
+
+}
+
+
+
+
+.card,
+.step,
+.course-card,
+.feature-grid div{
+
+
+background:
+
+rgba(255,255,255,.06);
+
+
+border:
+
+1px solid rgba(255,255,255,.1);
+
+
+backdrop-filter:blur(15px);
+
+
+}
+
+
+
+.card{
+
+padding:40px;
+
+border-radius:30px;
+
+text-align:center;
+
+}
+
+
+
+.card p{
+
+color:#cbd5e1;
+
+line-height:35px;
+
+}
+
+
+
+
+
+.step-box{
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:25px;
+
+}
+
+
+
+.step{
+
+padding:35px;
+
+border-radius:25px;
+
+text-align:center;
+
+transition:.3s;
+
+}
+
+
+.step:hover,
+.course-card:hover,
+.feature-grid div:hover{
+
+transform:translateY(-10px);
+
+}
+
+
+
+.step span{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:70px;
+    height:70px;
+    margin:auto;
+    border-radius:50%;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+    transition: all 0.3s ease;
+    border: 3px solid rgba(255,255,255,0.2);
+}
+
+.step span:hover{
+    transform: scale(1.1);
+    box-shadow: 0 12px 35px rgba(139, 92, 246, 0.6);
+    border-color: rgba(255,255,255,0.5);
+}
+
+
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;900&display=swap');
+
+*{
+    font-family: 'Vazirmatn', sans-serif;
+}
+
+.course-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.course-card{
+    padding:35px;
+    border-radius:25px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.course-card:hover{
+    transform: translateY(-12px);
+    background: rgba(255,255,255,0.1);
+    border-color: #6366f1;
+    box-shadow: 0 20px 50px rgba(99, 102, 241, 0.3);
+}
+
+.course-card h3{
+    margin-bottom:15px;
+    font-size:24px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #6366f1, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.course-card p{
+    color:#cbd5e1;
+    font-size:16px;
+    font-weight: 400;
+    line-height: 30px;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.feature-grid div{
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    font-size:20px;
+    font-weight: 700;
+    background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(6,182,212,0.1));
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: all 0.4s ease;
+    cursor: default;
+}
+
+.feature-grid div:hover{
+    transform: scale(1.05);
+    background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(6,182,212,0.2));
+    border-color: #06b6d4;
+    box-shadow: 0 15px 40px rgba(6, 182, 212, 0.25);
+}
+
+
+
+.cta{
+
+margin-top:100px;
+
+padding:70px;
+
+border-radius:35px;
+
+text-align:center;
+
+background:
+
+linear-gradient(
+135deg,
+#1e3a8a,
+#172554
+);
+
+}
+
+
+
+.cta p{
+
+margin-top:20px;
+
+color:#dbeafe;
+
+}
+
+
+
+@media(max-width:900px){
+
+.step-box,
+.course-grid,
+.feature-grid{
+
+grid-template-columns:1fr;
+
+}
+
+
+h1{
+
+font-size:40px;
+
+}
+
+}
+/* =========================
+   ABOUT LEARNING HERO
+========================= */
+
+
+.hero-box{
+
+    min-height:80vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:80px 30px;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+/* نور پشت صفحه */
+
+.hero-box::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:500px;
+
+    height:500px;
+
+    background:#2563eb;
+
+    filter:blur(180px);
+
+    opacity:.35;
+
+    top:-100px;
+
+    right:-100px;
+
+    z-index:-1;
+
+}
+
+
+
+.hero-box::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:400px;
+
+    height:400px;
+
+    background:#7c3aed;
+
+    filter:blur(160px);
+
+    opacity:.25;
+
+    bottom:-100px;
+
+    left:-100px;
+
+    z-index:-1;
+
+}
+
+
+
+/* Badge */
+
+
+.badge{
+
+    padding:12px 25px;
+
+    border-radius:50px;
+
+    background:
+
+    rgba(56,189,248,.12);
+
+    border:
+
+    1px solid rgba(56,189,248,.4);
+
+    color:#38bdf8;
+
+    font-weight:700;
+
+    font-size:16px;
+
+    backdrop-filter:blur(10px);
+
+    margin-bottom:35px;
+
+    box-shadow:
+
+    0 0 25px rgba(56,189,248,.2);
+
+}
+
+
+
+
+/* Title */
+
+
+.hero-box h1{
+
+    font-size:65px;
+
+    line-height:1.5;
+
+    font-weight:900;
+
+    color:white;
+
+    max-width:900px;
+
+    margin-bottom:30px;
+
+}
+
+
+
+.hero-box h1 span{
+
+    background:
+
+    linear-gradient(
+    90deg,
+    #38bdf8,
+    #818cf8,
+    #c084fc
+    );
+
+
+    -webkit-background-clip:text;
+
+    color:transparent;
+
+}
+
+
+
+
+
+/* Text */
+
+
+.hero-box p{
+
+    max-width:850px;
+
+    color:#cbd5e1;
+
+    font-size:21px;
+
+    line-height:45px;
+
+    margin-bottom:45px;
+
+}
+
+
+
+/* Button */
+
+
+.hero-box .btn{
+
+    padding:16px 45px;
+
+    border-radius:18px;
+
+    background:
+
+    linear-gradient(
+    135deg,
+    #06b6d4,
+    #2563eb,
+    #7c3aed
+    );
+
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:800;
+
+    box-shadow:
+
+    0 0 35px rgba(37,99,235,.5);
+
+    transition:.35s;
+
+}
+
+
+
+.hero-box .btn:hover{
+
+    transform:translateY(-8px) scale(1.05);
+
+    box-shadow:
+
+    0 0 55px rgba(56,189,248,.8);
+
+}
+/* ===== مسیر یادگیری ===== */
+
+.step-box{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:35px;
+
+    margin-top:70px;
+
+}
+
+
+.step{
+
+    position:relative;
+
+    background:linear-gradient(145deg,#111827,#1f2937);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:25px;
+
+    padding:40px 30px;
+
+    text-align:center;
+
+    overflow:hidden;
+
+    transition:.4s;
+
+    box-shadow:0 20px 45px rgba(0,0,0,.25);
+
+}
+
+
+.step::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:5px;
+
+    background:linear-gradient(90deg,#06b6d4,#2563eb,#7c3aed);
+
+}
+
+
+.step:hover{
+
+    transform:translateY(-15px);
+
+    box-shadow:0 25px 60px rgba(37,99,235,.35);
+
+    border-color:#38bdf8;
+
+}
+
+
+.step span{
+
+    width:75px;
+
+    height:75px;
+
+    margin:0 auto 25px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:50%;
+
+    font-size:32px;
+
+    font-weight:900;
+
+    color:white;
+
+    background:linear-gradient(135deg,#06b6d4,#2563eb);
+
+    box-shadow:0 0 25px rgba(37,99,235,.5);
+
+}
+
+
+.step h3{
+
+    font-size:28px;
+
+    font-weight:800;
+
+    color:#ffffff;
+
+    margin-bottom:18px;
+
+    letter-spacing:.5px;
+
+}
+
+
+.step p{
+
+    color:#cbd5e1;
+
+    font-size:17px;
+
+    line-height:34px;
+
+}
+
+
+.step:hover h3{
+
+    color:#38bdf8;
+
+}
+
+
+/* عنوان بخش */
+
+section h2{
+
+    text-align:center;
+
+    font-size:48px;
+
+    font-weight:900;
+
+    color:#ffffff;
+
+    margin-bottom:20px;
+
+    letter-spacing:1px;
+
+}
+
+
+section h2::after{
+
+    content:"";
+
+    display:block;
+
+    width:100px;
+
+    height:5px;
+
+    margin:18px auto 0;
+
+    border-radius:20px;
+
+    background:linear-gradient(90deg,#06b6d4,#7c3aed);
+
+}
+
+
+/* ریسپانسیو */
+
+@media(max-width:992px){
+
+.step-box{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+
+@media(max-width:700px){
+
+.step-box{
+
+grid-template-columns:1fr;
+
+}
+
+}
+section h2::after{
+    display: none;
+}
+/* ================= CTA ================= */
+
+.cta{
+
+    position:relative;
+
+    overflow:hidden;
+
+    margin:120px auto;
+
+    padding:90px 60px;
+
+    border-radius:35px;
+
+    text-align:center;
+
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#312e81);
+
+    box-shadow:0 30px 80px rgba(0,0,0,.45);
+
+}
+
+
+.cta::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:350px;
+
+    height:350px;
+
+    background:rgba(59,130,246,.15);
+
+    border-radius:50%;
+
+    top:-120px;
+
+    right:-120px;
+
+}
+
+
+.cta::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:300px;
+
+    height:300px;
+
+    background:rgba(139,92,246,.12);
+
+    border-radius:50%;
+
+    bottom:-100px;
+
+    left:-100px;
+
+}
+
+
+.cta-content{
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+
+.cta-badge{
+
+    display:inline-block;
+
+    padding:10px 22px;
+
+    border-radius:50px;
+
+    background:rgba(255,255,255,.12);
+
+    color:#fff;
+
+    font-size:15px;
+
+    margin-bottom:25px;
+
+    border:1px solid rgba(255,255,255,.15);
+
+}
+
+
+.cta h2{
+
+    font-size:52px;
+
+    color:#fff;
+
+    font-weight:900;
+
+    margin-bottom:25px;
+
+}
+
+
+.cta p{
+
+    max-width:850px;
+
+    margin:0 auto 45px;
+
+    color:#dbeafe;
+
+    font-size:21px;
+
+    line-height:42px;
+
+}
+
+
+.cta-buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+
+.cta .btn{
+
+    padding:16px 40px;
+
+    border-radius:15px;
+
+    font-size:18px;
+
+    font-weight:700;
+
+}
+
+
+.cta .btn-outline{
+
+    padding:16px 40px;
+
+    border-radius:15px;
+
+    border:2px solid #fff;
+
+    color:#fff;
+
+    transition:.3s;
+
+}
+
+
+.cta .btn-outline:hover{
+
+    background:#fff;
+
+    color:#1e3a8a;
+
+}
+.courses-section{
+    padding:120px 0;
+}
+
+.courses-section .section-title{
+    text-align:center;
+    max-width:800px;
+    margin:0 auto 70px;
+}
+
+.courses-section .section-title span{
+    display:inline-block;
+    padding:8px 20px;
+    border-radius:30px;
+    background:#2563eb;
+    color:#fff;
+    font-size:15px;
+    margin-bottom:20px;
+    font-weight:600;
+}
+
+.courses-section .section-title h2{
+    font-size:46px;
+    font-weight:900;
+    color:#fff;
+    margin-bottom:20px;
+}
+
+.courses-section .section-title p{
+    font-size:18px;
+    color:#cbd5e1;
+    line-height:36px;
+}
+
+.course-card h3{
+    font-size:28px;
+    font-weight:800;
+    margin-bottom:18px;
+}
+
+.course-card p{
+    font-size:17px;
+    line-height:32px;
+    color:#cbd5e1;
+}
+</style>
+<link rel="stylesheet" href="{% static 'css/start_learning.css' %}">
+
+
+<section class="hero">
+
+   <div class="hero-box">
+
+    <span class="badge">
+        🎓 آینده شغلی خود را از امروز بسازید
+    </span>
+
+    <h1>
+        مسیر موفقیت از
+        <span>آموزشگاه هوشمند</span>
+        آغاز می‌شود
+    </h1>
+
+    <p>
+        آموزشگاه هوشمند با برگزاری دوره‌های تخصصی
+        <strong>برنامه‌نویسی، هوش مصنوعی، حسابداری، ICDL، شبکه و امنیت</strong>
+        محیطی حرفه‌ای برای یادگیری مهارت‌های کاربردی فراهم کرده است.
+        اگر به دنبال ورود به بازار کار، ارتقای مهارت‌های شغلی یا یادگیری یک تخصص جدید هستید،
+        اینجا بهترین نقطه برای شروع مسیر شماست.
+    </p>
+
+    <div class="hero-buttons">
+
+        <a href="{% url 'accounts:register' %}" class="btn">
+            ثبت‌نام در دوره‌ها
+        </a>
+
+    
+
+    </div>
+
+</div>
+</section>
+
+
+
+
+<section>
+
+<h2>✨ چرا آموزشگاه هوشمند؟</h2>
+
+<div class="card">
+
+    <p>
+        در <strong>آموزشگاه هوشمند</strong> یادگیری فقط به یک رشته محدود نمی‌شود.
+        ما با برگزاری دوره‌های <strong>برنامه‌نویسی، هوش مصنوعی، حسابداری، ICDL، شبکه و امنیت</strong>
+        تلاش می‌کنیم مهارت‌هایی را آموزش دهیم که مستقیماً در بازار کار کاربرد دارند.
+    </p>
+
+    <p>
+        تمامی دوره‌ها به صورت <strong>پروژه‌محور</strong>، همراه با تمرین‌های عملی، پشتیبانی آموزشی
+        و اساتید باتجربه برگزار می‌شوند تا هنرجویان بتوانند با آمادگی کامل وارد دنیای کار شوند.
+    </p>
+
+</div>
+
+</section>
+
+
+
+
+<section>
+
+<h2>🛤 مسیر یادگیری</h2>
+
+
+<div class="step-box">
+
+
+<div class="step">
+
+<span>1</span>
+
+<h3>ثبت نام</h3>
+
+<p>
+ساخت حساب کاربری و شروع مسیر آموزشی
+</p>
+
+</div>
+
+
+
+<div class="step">
+
+<span>2</span>
+
+<h3>انتخاب دوره</h3>
+
+<p>
+انتخاب دوره مناسب با علاقه و هدف شما
+</p>
+
+</div>
+
+
+
+<div class="step">
+
+<span>3</span>
+
+<h3>تمرین و پروژه</h3>
+
+<p>
+انجام تمرین‌ها و ساخت پروژه‌های واقعی
+</p>
+
+</div>
+
+
+
+<div class="step">
+
+<span>4</span>
+
+<h3>موفقیت</h3>
+
+<p>
+آمادگی برای ورود به بازار کار
+</p>
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<section class="courses-section">
+
+    <div class="section-title">
+
+        <span>📚 مهارت‌های پرطرفدار</span>
+
+        <h2>دوره‌های آموزشی آموزشگاه هوشمند</h2>
+
+        <p>
+            با توجه به علاقه و هدف شغلی خود، از میان دوره‌های تخصصی آموزشگاه،
+            مسیر یادگیری مناسب را انتخاب کرده و مهارت‌های کاربردی بازار کار را کسب کنید.
+        </p>
+
+    </div>
+
+    <div class="course-grid">
+
+        <div class="course-card">
+
+            <h3>💻 برنامه‌نویسی</h3>
+
+            <p>
+                آموزش Python، Django، HTML، CSS و JavaScript به صورت پروژه‌محور.
+            </p>
+
+        </div>
+
+        <div class="course-card">
+
+            <h3>🤖 هوش مصنوعی</h3>
+
+            <p>
+                آشنایی با هوش مصنوعی، یادگیری ماشین، Deep Learning و ابزارهای AI.
+            </p>
+
+        </div>
+
+        <div class="course-card">
+
+            <h3>📊 حسابداری</h3>
+
+            <p>
+                آموزش حسابداری مقدماتی، نرم‌افزارهای سپیدار، هلو و اکسل کاربردی.
+            </p>
+
+        </div>
+
+        <div class="course-card">
+
+            <h3>🖥 ICDL</h3>
+
+            <p>
+                آموزش مهارت‌های هفت‌گانه شامل Word، Excel، PowerPoint و Windows.
+            </p>
+
+        </div>
+
+        <div class="course-card">
+
+            <h3>🌐 شبکه</h3>
+
+            <p>
+                آموزش Network+، CCNA، تجهیزات شبکه و مفاهیم عملی.
+            </p>
+
+        </div>
+
+        <div class="course-card">
+
+            <h3>🔐 امنیت شبکه</h3>
+
+            <p>
+                آموزش امنیت سایبری، تست نفوذ مقدماتی و مفاهیم امنیت اطلاعات.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<section>
+
+
+<h2>
+⭐ امکانات آموزشگاه
+</h2>
+
+
+
+<div class="feature-grid">
+
+
+<div>
+👨‍🏫 اساتید حرفه‌ای
+</div>
+
+
+<div>
+📚 آموزش پروژه محور
+</div>
+
+
+<div>
+📝 آزمون آنلاین
+</div>
+
+
+<div>
+📂 پروژه عملی
+</div>
+
+
+<div>
+💬 پشتیبانی آموزشی
+</div>
+
+
+<div>
+🏆 گواهی پایان دوره
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+<section class="cta">
+
+    <div class="cta-overlay"></div>
+
+    <div class="cta-content">
+
+        <span class="cta-badge">
+            🚀 فرصت را از دست ندهید
+        </span>
+
+        <h2>
+            آینده شغلی خود را از همین امروز بسازید
+        </h2>
+
+        <p>
+            فرقی نمی‌کند به برنامه‌نویسی، هوش مصنوعی، حسابداری، ICDL، شبکه یا امنیت علاقه‌مند باشید؛
+            آموزشگاه هوشمند کنار شماست تا مهارت‌های موردنیاز بازار کار را به صورت کاملاً عملی یاد بگیرید.
+        </p>
+
+        <div class="cta-buttons">
+
+            <a href="{% url 'accounts:register' %}" class="btn">
+                ثبت‌نام در دوره‌ها
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
